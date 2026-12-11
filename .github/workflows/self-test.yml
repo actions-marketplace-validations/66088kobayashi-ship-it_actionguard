@@ -26,9 +26,10 @@ jobs:
           path: test/fixtures/next15
           version: local
           fail-on-findings: "false"
-      - name: Expect the fixture's 6 findings
+      - name: Expect as many findings as the fixture's answer key flags
         env:
           N: ${{ steps.ag.outputs.findings }}
         run: |
-          echo "findings=$N"
-          test "$N" = "6"
+          WANT=$(node -e 'const e=require("./test/fixtures/next15/expected.json"); console.log(Object.values(e).filter(v => v === "flagged").length)')
+          echo "findings=$N expected=$WANT"
+          test "$N" = "$WANT"
